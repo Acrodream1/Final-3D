@@ -76,15 +76,10 @@ public class Katamari : MonoBehaviour
     {
         // Modify this if statement to ALSO check if we have any entries in our
         //  katamari collection.
-        Debug.Log("Yuh");
-
         if (collision.gameObject.tag.Equals("Obstacle") && _katamariCollection.Count > 0)
         {
 
             // SHRINK the katamari SPHERE by _radiusGrowAmount.
-
-            Debug.Log("shirnk");
-
             //Transform sphereChild = _sphereTransform.GetChild(0);
 
             _sphereTransform.localScale -= Vector3.one * _radiusGrowAmount;

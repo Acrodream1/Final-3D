@@ -1,6 +1,4 @@
-using Mono.Cecil;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -172,9 +170,9 @@ public class GameController : MonoBehaviour
 
         int finalTotal = commonTotal + uncommonTotal + rareTotal;
 
-        _finalCommonText.text = commonTotal.ToString("D2") + " Common";
-        _finalUncommonText.text = uncommonTotal.ToString("D2") + " Uncommon";
-        _finalRareText.text = rareTotal.ToString("D2") + " Rare";
+        _finalCommonText.text = _commonPoints.ToString("D2") + " Common";
+        _finalUncommonText.text = _uncommonPoints.ToString("D2") + " Uncommon";
+        _finalRareText.text = _rarePoints.ToString("D2") + " Rare";
 
         _totalText.text = "Final Score: " + finalTotal.ToString("D2");
     }
