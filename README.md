@@ -13,10 +13,12 @@ TODO.
 ## Playtesting Reports
 ### Milestone 1
 #### Report 1
-TODO.
+Reporter - David Robles
+Loading into the game is pretty confusing as you are greeted with assumingly a deer with a ball that it pushes, leaving it up to the player to figure out the premise of the game. There were some bugs inside of the game such as the ball noclipping through hill slopes and the rarity of caught objects displaying incorrectly on the game over screen and the statistics on the top left of the screen. The only 4 objects that the player could catch inside the ball are only located in the small encampment, making world exploration non-necessary. I like the mechanic of objects bursting out of the ball when it crashes into an obstacle which gives the player a challenge every game needs. Some hitboxes are not precise as the deer, the character the player can play, can look like it's floating in the air although it's only walking on the hitboxes of a tree's leaves. This also applies to the lizard things that the player can pick up with the ball. Overall, for a game made in it's time, it's pretty decent, but the drop on TheFatRat - Xenogenesis music could've been added to make the experience more fun to enjoy.
 
 #### Report 2
-TODO.
+Reporter - Alphonse Aldana Navor
+First starting the game was a little confusing, as I was just presented with a deer with a transparent ball in front of it. I explored around and eventually discovered that certain objects will be collected by the ball if ran over by it, and I found that these bizarre lizard things are "rare", which also showed me that objects had a rarity. I felt the lizards being rare was not very fitting given they were not hidden, but I could assume that perhaps the rarity is driven by the abundance of the object, of which the lizards are not abundant. I went on to discover that the objects that can be collected have to be able to fit within the ball, which grows as objects are collected. A frustrating part of this, however, is the only smaller objects that can be found are surrounded by two rocks which seem to pop the ball, cause it to drop items quickly, and shrink the ball's size. Perhaps some sort of cool down might make it feel more fair? A bug I discovered is sometimes the ball will bounce too high and completely disappear, rendering the game unplayable. The game is relatively well made, but, to me, it seems to lack any purpose and replayability because of its small scope.
 
 ### Milestone 2
 #### Report 1
