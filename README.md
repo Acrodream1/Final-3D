@@ -2,8 +2,11 @@
 ## Devlogs
 
 ### Milestone 1
-TODO.
+In Milestone 1, the player mechanics, such as jumping and movement were added. The katamari is coded to properly collect and drop items depending on tags and size. The UI is made to update every time an item is added or removed from the katamari's collection. The world is built to fit a forest scenery with a couple of buildings and assets. There are also NPCs that roam around that inherit the NPC script component, allowing them to flee from the player.
+I personally think that milestone 1 is (and know for sure) more difficult than milestone 2. Starting the milestone was hard because since there was so much to be added, it was difficult to decide and know where to start and how to progress.
 
+A technical problem I encountered was the collisions with the Katamari. The katamari has a sphere that contains a sphere collider componnent and that is used to help detect triggers. The problem with this is that when enabling the "IsTrigger" property, the katamari falls through the map. The way I solved this problem was that I made a child of the sphere that only contained a collider for the sphere. Now, the katamari was able to detect triggers and still have collisions, preventing the katamari from clipping through the terrain.
+(Note because this is milestone 1, I did not complete everything that the Final has to offer. Mainly the features described were implemented 100%)
 ### Milestone 2
 TODO.
 

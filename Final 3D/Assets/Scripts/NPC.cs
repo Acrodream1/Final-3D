@@ -26,6 +26,8 @@ public class NPC : MonoBehaviour
         {
             // Use the GetPositionAwayFromPlayer() method to set this object's
             //      NavMeshAgent destination.
+            Vector3 movePos = GetPositionAwayFromPlayer();
+            _navAgent.SetDestination(movePos);
             // If used properly, this will make the NPC run away from the player.
         }
 
@@ -61,4 +63,12 @@ public class NPC : MonoBehaviour
     // IF this NPC was previously captured in the Katamari,
     //      then when it collides with something,
     //      it should explode.
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (_wasCaptured)
+        {
+            
+        }
+    }
 }

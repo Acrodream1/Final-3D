@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -23,7 +22,7 @@ public class Katamari : MonoBehaviour
 
     private void Start()
     {
-        
+        _katamariCollection = new List<Collectable>();
     }
 
     // ------------------------------------------------------------------------
@@ -33,17 +32,23 @@ public class Katamari : MonoBehaviour
         // Modify this if statement to ALSO check and make sure the Collectable
         //      actually exists, since we might collide with other kinds of objects too.
 
+        Debug.Log("Yup");
+
         Collectable collectComponent = otherCollider.GetComponent<Collectable>();
 
-        if(otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude
-            && collectComponent != null    
-        ) 
+        if(collectComponent != null && !_katamariCollection.Contains(collectComponent) && otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude) 
         {
 
             // Grow the SPHERE OBJECT, which should be a CHILD of the Katamari object,
             //      by _radiusGrowAmount.
-            
+
             // Get the child of the sphere using _sphereTransform.GetChild(0);
+
+            Debug.Log("Working");
+
+            //Transform sphereChild = _sphereTransform.GetChild(0);
+
+            _sphereTransform.localScale += Vector3.one * _radiusGrowAmount;
 
             // AFTER growing the sphere, call SetSpherePosition() to update the sphere's position.
             SetSpherePosition();
@@ -52,7 +57,7 @@ public class Katamari : MonoBehaviour
             _katamariCollection.Add(collectComponent);
 
             // Tell the Collectable that we want to collect it.
-            collectComponent.Collect();
+            collectComponent.Collect(transform, _sphereTransform.position);
 
             // If the object has an NPC Component, let it know about being collected
             //      by calling PickUp on the NPC.
@@ -66,27 +71,40 @@ public class Katamari : MonoBehaviour
         }
     }
 
-    // ------------------------------------------------------------------------
+    // ------------------------------ ------------------------------------------
     private void OnCollisionEnter (Collision collision)
     {
         // Modify this if statement to ALSO check if we have any entries in our
         //  katamari collection.
-        if(collision.gameObject.tag.Equals("Obstacle"))
+        Debug.Log("Yuh");
+
+        if (collision.gameObject.tag.Equals("Obstacle") && _katamariCollection.Count > 0)
         {
 
             // SHRINK the katamari SPHERE by _radiusGrowAmount.
+
+            Debug.Log("shirnk");
+
+            //Transform sphereChild = _sphereTransform.GetChild(0);
+
+            _sphereTransform.localScale -= Vector3.one * _radiusGrowAmount;
             
             SetSpherePosition();
 
 
             // Grab a RANDOM member of our katamari collection.
-            int range; // Fetch a random integer between 0 and _katamariCollection.len();
+            int range = Random.Range(0, _katamariCollection.Count);
+            Collectable removeCollect = _katamariCollection[range];
 
             // Generate a position to drop it at- preferably by launching it far above the katamari sphere.
+            Vector3 disposePos = new Vector3(transform.position.x, transform.position.y + 5, transform.position.z);
+            removeCollect.transform.position = disposePos;
             // Then, DROP that Collectable.
 
-            // Finally, remove the entry from the _katamariCollection.
+            removeCollect.Drop(disposePos);
 
+            // Finally, remove the entry from the _katamariCollection.
+            _katamariCollection.Remove(removeCollect);
             _unequipAudioSource.Play();
         }
     }
