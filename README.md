@@ -8,8 +8,9 @@ I personally think that milestone 1 is (and know for sure) more difficult than m
 A technical problem I encountered was the collisions with the Katamari. The katamari has a sphere that contains a sphere collider componnent and that is used to help detect triggers. The problem with this is that when enabling the "IsTrigger" property, the katamari falls through the map. The way I solved this problem was that I made a child of the sphere that only contained a collider for the sphere. Now, the katamari was able to detect triggers and still have collisions, preventing the katamari from clipping through the terrain.
 (Note because this is milestone 1, I did not complete everything that the Final has to offer. Mainly the features described were implemented 100%)
 ### Milestone 2
-TODO.
+In Milestone 2, there was additional polishing to world building. The geckos were fixed, the obstacle hitboxes were updated, and a new muskrat prefab was created. An additional method was made in the NPC script that created knockback for the npc when discarded from the katamari.
 
+A technical problem I encountered was the bugs with the geckos. The geckos did not run away from the player properly. They look like they are running in place and when ejected, the geckos explode in thin air (Check Milestone 1 for reference: ). After inspecting my obstacles, I decided to switch from box colliders to mesh colliders for more precise hitboxes. That fixed the geckos exploding in thin air. I solved the gecko movement bug by decreasing the "Interact Distance" variable from 50 to 5 and the "Run Distance" variable from 50 to 5.
 ## Playtesting Reports
 ### Milestone 1
 #### Report 1

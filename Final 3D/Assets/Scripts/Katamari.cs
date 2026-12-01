@@ -32,8 +32,6 @@ public class Katamari : MonoBehaviour
         // Modify this if statement to ALSO check and make sure the Collectable
         //      actually exists, since we might collide with other kinds of objects too.
 
-        Debug.Log("Yup");
-
         Collectable collectComponent = otherCollider.GetComponent<Collectable>();
 
         if(collectComponent != null && !_katamariCollection.Contains(collectComponent) && otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude) 
@@ -43,9 +41,6 @@ public class Katamari : MonoBehaviour
             //      by _radiusGrowAmount.
 
             // Get the child of the sphere using _sphereTransform.GetChild(0);
-
-            Debug.Log("Working");
-
             //Transform sphereChild = _sphereTransform.GetChild(0);
 
             _sphereTransform.localScale += Vector3.one * _radiusGrowAmount;
@@ -97,6 +92,12 @@ public class Katamari : MonoBehaviour
             // Then, DROP that Collectable.
 
             removeCollect.Drop(disposePos);
+
+            NPC npc = removeCollect.GetComponent<NPC>();
+            if (npc != null)
+            {
+                npc.Drop();
+            }
 
             // Finally, remove the entry from the _katamariCollection.
             _katamariCollection.Remove(removeCollect);

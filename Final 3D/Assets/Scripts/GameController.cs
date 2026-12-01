@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 public class GameController : MonoBehaviour
 {
     [SerializeField] private Player _player;
+    [SerializeField] private GameObject _katamari;
     [SerializeField] private float _maxTimeSeconds;
     [SerializeField] private GameObject _startGameUI;
     [SerializeField] private GameObject _gameOverUI;
@@ -98,6 +99,7 @@ public class GameController : MonoBehaviour
     {
         Cursor.lockState = enabled ? CursorLockMode.Locked : CursorLockMode.None;
         _player.enabled = enabled;
+        _katamari.SetActive(enabled);
         _runGame = enabled;
 
         _commonText.gameObject.SetActive(enabled);
@@ -108,6 +110,9 @@ public class GameController : MonoBehaviour
 
         _rareText.gameObject.SetActive(enabled);
         _rareText.transform.parent.gameObject.SetActive(enabled);
+
+        _gameTimer.gameObject.SetActive(enabled);
+        _gameTimer.transform.parent.gameObject.SetActive(enabled);
     }
 
     // ------------------------------------------------------------------------
@@ -170,9 +175,9 @@ public class GameController : MonoBehaviour
 
         int finalTotal = commonTotal + uncommonTotal + rareTotal;
 
-        _finalCommonText.text = _commonPoints.ToString("D2") + " Common";
-        _finalUncommonText.text = _uncommonPoints.ToString("D2") + " Uncommon";
-        _finalRareText.text = _rarePoints.ToString("D2") + " Rare";
+        _finalCommonText.text = "Common: " + _commonPoints.ToString("D2");
+        _finalUncommonText.text = "Uncommon: " + _uncommonPoints.ToString("D2");
+        _finalRareText.text = "Rare: " + _rarePoints.ToString("D2");
 
         _totalText.text = "Final Score: " + finalTotal.ToString("D2");
     }
